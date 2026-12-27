@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack Start file routes with React, TypeScript and Tailwind v4; shared editorial layout lives in src/components/site-layout.tsx.
+- Keep the locale in the shared language context, without locale-specific routes, to preserve the Spanish canonical page structure.
+- Contact submissions are validated in a public server function and stored through the generated server-only Cloud client; private submissions never have public read policies.

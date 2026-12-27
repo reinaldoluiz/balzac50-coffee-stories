@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DiarioRouteImport } from './routes/diario'
+import { Route as LoteInicialRouteImport } from './routes/lote-inicial'
+import { Route as OrigenRouteImport } from './routes/origen'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiarioRoute = DiarioRouteImport.update({
+  id: '/diario',
+  path: '/diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoteInicialRoute = LoteInicialRouteImport.update({
+  id: '/lote-inicial',
+  path: '/lote-inicial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrigenRoute = OrigenRouteImport.update({
+  id: '/origen',
+  path: '/origen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/diario': typeof DiarioRoute
+  '/lote-inicial': typeof LoteInicialRoute
+  '/origen': typeof OrigenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/diario': typeof DiarioRoute
+  '/lote-inicial': typeof LoteInicialRoute
+  '/origen': typeof OrigenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
+  '/diario': typeof DiarioRoute
+  '/lote-inicial': typeof LoteInicialRoute
+  '/origen': typeof OrigenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
+  id: '__root__' | '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactoRoute: typeof ContactoRoute
+  DiarioRoute: typeof DiarioRoute
+  LoteInicialRoute: typeof LoteInicialRoute
+  OrigenRoute: typeof OrigenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diario': {
+      id: '/diario'
+      path: '/diario'
+      fullPath: '/diario'
+      preLoaderRoute: typeof DiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lote-inicial': {
+      id: '/lote-inicial'
+      path: '/lote-inicial'
+      fullPath: '/lote-inicial'
+      preLoaderRoute: typeof LoteInicialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/origen': {
+      id: '/origen'
+      path: '/origen'
+      fullPath: '/origen'
+      preLoaderRoute: typeof OrigenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactoRoute: ContactoRoute,
+  DiarioRoute: DiarioRoute,
+  LoteInicialRoute: LoteInicialRoute,
+  OrigenRoute: OrigenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
