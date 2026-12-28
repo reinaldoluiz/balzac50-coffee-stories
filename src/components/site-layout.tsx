@@ -4,13 +4,13 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cascaraLegalCopy } from "@/lib/regulatory-copy";
 import logo from "@/assets/balzac50-logo.asset.json";
 import { LanguageContext, useLanguage, type Language } from "@/lib/i18n";
-const paths = ["/", "/origen", "/lote-inicial", "/diario", "/contacto"] as const;
+const paths = ["/", "/origen", "/lotes", "/diario", "/contacto"] as const;
 function Navigation({ close }: { close?: () => void }) {
   const { t } = useLanguage();
   const names = [
     t("Inicio", "Início", "Home"),
     t("Origen", "Origem", "Origin"),
-    t("Lote inicial", "Lote inicial", "First lot"),
+    t("Lotes", "Lotes", "Lots"),
     t("Diario", "Diário", "Journal"),
     t("Contacto", "Contacto", "Contact"),
   ];
@@ -22,7 +22,7 @@ function Navigation({ close }: { close?: () => void }) {
           to={path}
           onClick={close}
           activeProps={{ className: "nav-active" }}
-          activeOptions={{ exact: true }}
+          activeOptions={{ exact: path !== "/lotes" }}
         >
           {names[i]}
         </Link>

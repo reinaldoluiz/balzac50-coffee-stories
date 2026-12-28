@@ -13,7 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as DiarioRouteImport } from './routes/diario'
 import { Route as LoteInicialRouteImport } from './routes/lote-inicial'
+import { Route as LotesRouteImport } from './routes/lotes'
 import { Route as OrigenRouteImport } from './routes/origen'
+import { Route as LotesIndexRouteImport } from './routes/lotes.index'
+import { Route as LotesCafeVerdeRobustaRouteImport } from './routes/lotes.cafe-verde-robusta'
+import { Route as LotesKeishrRouteImport } from './routes/lotes.keishr'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,10 +39,30 @@ const LoteInicialRoute = LoteInicialRouteImport.update({
   path: '/lote-inicial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LotesRoute = LotesRouteImport.update({
+  id: '/lotes',
+  path: '/lotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrigenRoute = OrigenRouteImport.update({
   id: '/origen',
   path: '/origen',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LotesIndexRoute = LotesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LotesRoute,
+} as any)
+const LotesCafeVerdeRobustaRoute = LotesCafeVerdeRobustaRouteImport.update({
+  id: '/cafe-verde-robusta',
+  path: '/cafe-verde-robusta',
+  getParentRoute: () => LotesRoute,
+} as any)
+const LotesKeishrRoute = LotesKeishrRouteImport.update({
+  id: '/keishr',
+  path: '/keishr',
+  getParentRoute: () => LotesRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -46,7 +70,11 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/diario': typeof DiarioRoute
   '/lote-inicial': typeof LoteInicialRoute
+  '/lotes': typeof LotesRouteWithChildren
   '/origen': typeof OrigenRoute
+  '/lotes/cafe-verde-robusta': typeof LotesCafeVerdeRobustaRoute
+  '/lotes/keishr': typeof LotesKeishrRoute
+  '/lotes/': typeof LotesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +82,9 @@ export interface FileRoutesByTo {
   '/diario': typeof DiarioRoute
   '/lote-inicial': typeof LoteInicialRoute
   '/origen': typeof OrigenRoute
+  '/lotes/cafe-verde-robusta': typeof LotesCafeVerdeRobustaRoute
+  '/lotes/keishr': typeof LotesKeishrRoute
+  '/lotes': typeof LotesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,14 +92,45 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/diario': typeof DiarioRoute
   '/lote-inicial': typeof LoteInicialRoute
+  '/lotes': typeof LotesRouteWithChildren
   '/origen': typeof OrigenRoute
+  '/lotes/cafe-verde-robusta': typeof LotesCafeVerdeRobustaRoute
+  '/lotes/keishr': typeof LotesKeishrRoute
+  '/lotes/': typeof LotesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
+  fullPaths:
+    | '/'
+    | '/contacto'
+    | '/diario'
+    | '/lote-inicial'
+    | '/lotes'
+    | '/origen'
+    | '/lotes/cafe-verde-robusta'
+    | '/lotes/keishr'
+    | '/lotes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
-  id: '__root__' | '/' | '/contacto' | '/diario' | '/lote-inicial' | '/origen'
+  to:
+    | '/'
+    | '/contacto'
+    | '/diario'
+    | '/lote-inicial'
+    | '/origen'
+    | '/lotes/cafe-verde-robusta'
+    | '/lotes/keishr'
+    | '/lotes'
+  id:
+    | '__root__'
+    | '/'
+    | '/contacto'
+    | '/diario'
+    | '/lote-inicial'
+    | '/lotes'
+    | '/origen'
+    | '/lotes/cafe-verde-robusta'
+    | '/lotes/keishr'
+    | '/lotes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +138,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   DiarioRoute: typeof DiarioRoute
   LoteInicialRoute: typeof LoteInicialRoute
+  LotesRoute: typeof LotesRouteWithChildren
   OrigenRoute: typeof OrigenRoute
 }
 
@@ -109,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoteInicialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lotes': {
+      id: '/lotes'
+      path: '/lotes'
+      fullPath: '/lotes'
+      preLoaderRoute: typeof LotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/origen': {
       id: '/origen'
       path: '/origen'
@@ -116,14 +186,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrigenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lotes/': {
+      id: '/lotes/'
+      path: '/'
+      fullPath: '/lotes/'
+      preLoaderRoute: typeof LotesIndexRouteImport
+      parentRoute: typeof LotesRoute
+    }
+    '/lotes/cafe-verde-robusta': {
+      id: '/lotes/cafe-verde-robusta'
+      path: '/cafe-verde-robusta'
+      fullPath: '/lotes/cafe-verde-robusta'
+      preLoaderRoute: typeof LotesCafeVerdeRobustaRouteImport
+      parentRoute: typeof LotesRoute
+    }
+    '/lotes/keishr': {
+      id: '/lotes/keishr'
+      path: '/keishr'
+      fullPath: '/lotes/keishr'
+      preLoaderRoute: typeof LotesKeishrRouteImport
+      parentRoute: typeof LotesRoute
+    }
   }
 }
+
+interface LotesRouteChildren {
+  LotesCafeVerdeRobustaRoute: typeof LotesCafeVerdeRobustaRoute
+  LotesKeishrRoute: typeof LotesKeishrRoute
+  LotesIndexRoute: typeof LotesIndexRoute
+}
+
+const LotesRouteChildren: LotesRouteChildren = {
+  LotesCafeVerdeRobustaRoute: LotesCafeVerdeRobustaRoute,
+  LotesKeishrRoute: LotesKeishrRoute,
+  LotesIndexRoute: LotesIndexRoute,
+}
+
+const LotesRouteWithChildren = LotesRoute._addFileChildren(LotesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   DiarioRoute: DiarioRoute,
   LoteInicialRoute: LoteInicialRoute,
+  LotesRoute: LotesRouteWithChildren,
   OrigenRoute: OrigenRoute,
 }
 export const routeTree = rootRouteImport

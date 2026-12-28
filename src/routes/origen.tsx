@@ -92,7 +92,7 @@ function Origin() {
               "Our first lot starts with organic and biodynamic cultivation. A regenerative approach connecting soil, water, animals and harvest, without separating coffee from its environment.",
             )}
           </p>
-          <Link to="/lote-inicial" className="text-link">
+          <Link to="/lotes" className="text-link">
             {t(
               "Del territorio al primer lote",
               "Do território ao primeiro lote",

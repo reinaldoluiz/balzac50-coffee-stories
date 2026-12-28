@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { pageHead, useLanguage } from "@/lib/i18n";
+import { sampleLot, sampleEnquiry } from "@/lib/lots";
 import { contactCategories, contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 import {
@@ -14,7 +15,9 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 export const Route = createFileRoute("/contacto")({
-  validateSearch: (s: Record<string, unknown>): { consulta?: string; privacidad?: boolean } => ({
+  validateSearch: (s: Record<string, unknown>): { consulta?: string; privacidad?: boolean; asunto?: string; lote?: string } => ({
+    ...(typeof s["asunto"] === "string" ? { asunto: s["asunto"] } : {}),
+    ...(typeof s["lote"] === "string" ? { lote: s["lote"] } : {}),
     ...(typeof s["consulta"] === "string" ? { consulta: s["consulta"] } : {}),
     ...(s["privacidad"] === true || s["privacidad"] === "true" ? { privacidad: true } : {}),
   }),
@@ -28,8 +31,10 @@ export const Route = createFileRoute("/contacto")({
 function Contact() {
   const { t } = useLanguage();
   const search = Route.useSearch();
-  const initial = contactCategories.find((c) => c === search.consulta) ?? "Cafetería / B2B";
+  const requestedLot = sampleLot(search.asunto, search.lote);
+  const initial = requestedLot ? "Muestras de lote / Qishr" : contactCategories.find((c) => c === search.consulta) ?? "Cafetería / B2B";
   const [category, setCategory] = useState<string>(initial);
+  useEffect(() => { setCategory(initial); }, [initial]);
   const [error, setError] = useState("");
   const send = useServerFn(submitContact);
   const mutation = useMutation({ mutationFn: send });
@@ -137,7 +142,8 @@ function Contact() {
             </button>
           </div>
         ) : (
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form key={requestedLot?.slug ?? "general"} className="contact-form" onSubmit={handleSubmit}>
+            {requestedLot && <p className="form-alert">{t("Solicitud de muestra B2B", "Pedido de amostra B2B", "B2B sample request")}: {requestedLot.title}</p>}
             <div className="form-row">
               <label className="field">
                 {t("Nombre *", "Nome *", "Name *")}
@@ -174,7 +180,7 @@ function Contact() {
             </div>
             <label className="field">
               {t("Mensaje *", "Mensagem *", "Message *")}
-              <textarea name="message" required minLength={10} maxLength={3000} />
+              <textarea name="message" required minLength={10} maxLength={3000} defaultValue={sampleEnquiry(requestedLot?.slug)} />
             </label>
             <div hidden aria-hidden="true">
               <label>

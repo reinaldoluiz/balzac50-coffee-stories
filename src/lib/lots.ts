@@ -1,0 +1,60 @@
+export type LotSpec = readonly [label: string, value: string];
+export type Lot = {
+  slug: string;
+  path: "/lotes/cafe-verde-robusta" | "/lotes/keishr";
+  title: string;
+  subtitle: string;
+  category: string;
+  harvest: string;
+  specs: readonly LotSpec[];
+};
+
+export const coffeeLot: Lot = {
+  slug: "cafe-verde-robusta",
+  path: "/lotes/cafe-verde-robusta",
+  title: "Café verde Robusta (Coffea canephora)",
+  subtitle: "Muestra técnica de origen agrícola para tostadores y compradores B2B, con trazabilidad documental en validación para la UE.",
+  category: "CAFÉ VERDE · ROBUSTA",
+  harvest: "2025",
+  specs: [
+    ["Categoría", "Café verde (grano crudo), cultivo orgánico y biodinámico"],
+    ["Especie / base", "Coffea canephora (Robusta)"],
+    ["Cosecha", "2025"],
+    ["Calidad / estándar", "Estándar COB 2/3 · SCA 82,5+ · Tamiz 14"],
+    ["Sensorial", "Frutal, refrescante, miel de cacao, dulce, aterciopelado"],
+    ["Presentación", "Sacos de 30 kg / 60 kg"],
+    ["Tueste / molienda", "Pendiente de perfilado con tostador"],
+    ["Vida útil recomendada", "Pendiente de validación documental"],
+    ["Preparación sugerida", "Pendiente de perfilado de tueste"],
+    ["Estado comercial", "Muestra B2B / curaduría"],
+  ],
+};
+
+export const keishrLot: Lot = {
+  slug: "keishr",
+  path: "/lotes/keishr",
+  title: "Infusión botánica — Keishr",
+  subtitle: "Muestra en evaluación para curaduría y B2B; composición y etiquetado en validación para la UE.",
+  category: "BOTÁNICA DEL CAFÉ · KEISHR",
+  harvest: "2026",
+  specs: [
+    ["Categoría", "Infusiones (cáscara de café robusta con especias)"],
+    ["Especie / base", "Cáscara deshidratada de café robusta + especias"],
+    ["Cosecha", "2026"],
+    ["Calidad / estándar", "En evaluación (sin escala SCA/COB aplicable)"],
+    ["Ingredientes", "Cáscara deshidratada de café robusta, canela, cáscara de naranja, jengibre, nuez moscada y clavo"],
+    ["Notas sensoriales", "Canela, naranja, clavo, jengibre, nuez moscada, té mate, aroma dulce"],
+    ["Presentación", "Caja de 30 g"],
+    ["Tueste / molienda", "No aplicable"],
+    ["Vida útil recomendada", "12 meses"],
+    ["Preparación sugerida", "5 a 8 g/litro en agua caliente, colador o infusor, 5 min (caliente o fría)"],
+    ["Estado comercial", "Muestra B2B / revisión de fórmula y etiquetado"],
+  ],
+};
+
+export const lots = [coffeeLot, keishrLot] as const;
+
+export function sampleEnquiry(slug?: string) {
+  const lot = lots.find((item) => item.slug === slug);
+  return lot ? `Solicito una muestra B2B del lote: ${lot.title}.` : "";
+}

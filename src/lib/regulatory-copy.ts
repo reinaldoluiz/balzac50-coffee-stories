@@ -1,7 +1,7 @@
 export const cascaraLegalCopy = [
-  "La cáscara de café seca y su infusión (base tradicional del qishr) cuentan con autorización para su comercialización en la UE (Reglamento de Ejecución (UE) 2022/47). En esta etapa institucional, Balzac50 presenta el proyecto mientras completa la validación documental y de etiquetado de los lotes de lanzamiento.",
-  "A casca de café seca e a sua infusão (base tradicional do qishr) estão autorizadas para comercialização na UE (Regulamento de Execução (UE) 2022/47). Nesta etapa institucional, a Balzac50 apresenta o projeto enquanto conclui a validação documental e de rotulagem dos lotes de lançamento.",
-  "Dried coffee cascara and its infusion (the traditional base of qishr) are authorised for sale in the EU (Commission Implementing Regulation (EU) 2022/47). At this institutional stage, Balzac50 presents the project while completing documentation and labelling validation for the launch lots.",
+  "La cáscara de café seca y su infusión (base tradicional del qishr) cuentan con autorización para su comercialización en la UE (Reglamento de Ejecución (UE) 2022/47). En esta etapa institucional, Balzac50 presenta el proyecto mientras completa la validación documental, de ingredientes compuestos y de etiquetado de los lotes de lanzamiento.",
+  "A casca de café seca e a sua infusão (base tradicional do qishr) estão autorizadas para comercialização na UE (Regulamento de Execução (UE) 2022/47). Nesta etapa institucional, a Balzac50 apresenta o projeto enquanto conclui a validação documental, de ingredientes compostos e de rotulagem dos lotes de lançamento.",
+  "Dried coffee cascara and its infusion (the traditional base of qishr) are authorised for sale in the EU (Commission Implementing Regulation (EU) 2022/47). At this institutional stage, Balzac50 presents the project while completing documentation, compound ingredients and labelling validation for the launch lots.",
 ] as const;
 
 export const cascaraProductCopy = [

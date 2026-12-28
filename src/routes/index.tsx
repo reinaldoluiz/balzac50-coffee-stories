@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Hand, Sprout, Recycle } from "lucide-react";
+import { ArrowUpRight, Hand, Sprout, Recycle } from "lucide-react";
 import landscape from "@/assets/coffee-landscape.asset.json";
-import botanical from "@/assets/coffee-botanical.asset.json";
-import { cascaraProductCopy } from "@/lib/regulatory-copy";
+import { LotCards } from "@/components/lot-catalogue";
 import { useLanguage, pageHead } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -167,83 +166,12 @@ function Home() {
               )}
             </h2>
           </div>
-          <Link to="/lote-inicial" className="text-link">
-            {t("Explorar el lote", "Explorar o lote", "Explore the lot")}
+          <Link to="/lotes" className="text-link">
+            {t("Explorar los lotes", "Explorar os lotes", "Explore the lots")}
             <ArrowUpRight size={17} />
           </Link>
         </div>
-        <div className="feature-grid">
-          <article className="feature-card">
-            <div className="feature-photo bean-photo">
-              <img
-                src={botanical.url}
-                alt={t(
-                  "Granos de café tostado en un cuenco de cerámica",
-                  "Grãos de café torrado numa tigela de cerâmica",
-                  "Roasted coffee beans in a ceramic bowl",
-                )}
-                loading="lazy"
-              />
-              <span className="photo-tag">{t("LOTE INICIAL", "LOTE INICIAL", "FIRST LOT")}</span>
-            </div>
-            <div className="feature-content">
-              <span className="eyebrow">
-                {t("CAFÉ DE ESPECIALIDAD", "CAFÉ ESPECIAL", "SPECIALTY COFFEE")}
-              </span>
-              <h3>
-                {t(
-                  "Un Robusta con identidad.",
-                  "Um Robusta com identidade.",
-                  "A Robusta with identity.",
-                )}
-              </h3>
-              <p>
-                {t(
-                  "Cuerpo presente, dulzor de caramelo y chocolate, y una acidez cítrica elegante. Natural, sin aditivos.",
-                  "Corpo presente, doçura de caramelo e chocolate, e acidez cítrica elegante. Natural, sem aditivos.",
-                  "Full body, caramel and chocolate sweetness, and elegant citrus acidity. Natural, without additives.",
-                )}
-              </p>
-              <Link to="/lote-inicial" className="text-link">
-                {t("Descubrir el café", "Descobrir o café", "Discover the coffee")}
-                <ArrowRight size={17} />
-              </Link>
-            </div>
-          </article>
-          <article className="feature-card">
-            <div className="feature-photo cascara-photo">
-              <img
-                src={botanical.url}
-                alt={t(
-                  "Cáscara seca del fruto del café",
-                  "Casca seca do fruto do café",
-                  "Dried coffee fruit husks",
-                )}
-                loading="lazy"
-              />
-              <span className="photo-tag">
-                {t("LOTE EN PREPARACIÓN", "LOTE EM PREPARAÇÃO", "LOT IN PREPARATION")}
-              </span>
-            </div>
-            <div className="feature-content">
-              <span className="eyebrow">
-                {t("BOTÁNICA DEL CAFÉ", "BOTÂNICA DO CAFÉ", "COFFEE BOTANICALS")}
-              </span>
-              <h3>
-                {t(
-                  "Qishr y cáscara de café.",
-                  "Qishr e casca de café.",
-                  "Qishr and coffee cascara.",
-                )}
-              </h3>
-              <p>{t(...cascaraProductCopy)}</p>
-              <Link to="/lote-inicial" className="text-link">
-                {t("Conocer el qishr", "Conhecer o qishr", "Discover qishr")}
-                <ArrowRight size={17} />
-              </Link>
-            </div>
-          </article>
-        </div>
+        <LotCards />
       </section>
       <section className="manifesto wrap">
         <span className="section-label">BALZAC50</span>

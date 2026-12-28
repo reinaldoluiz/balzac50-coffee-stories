@@ -33,3 +33,5 @@ use the editor.
 - Use TanStack Start file routes with React, TypeScript and Tailwind v4; shared editorial layout lives in src/components/site-layout.tsx.
 - Keep the locale in the shared language context, without locale-specific routes, to preserve the Spanish canonical page structure.
 - Contact submissions are validated in a public server function and stored through the generated server-only Cloud client; private submissions never have public read policies.
+
+- Keep lot definitions in src/lib/lots.ts and reuse the catalogue, detail and two-column SpecTable from src/components/lot-catalogue.tsx so separate lot pages cannot drift.
