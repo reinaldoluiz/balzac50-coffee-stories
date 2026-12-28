@@ -90,9 +90,9 @@ function Contact() {
           <h2>{t("Hablemos de café.", "Vamos falar de café.", "Let’s talk coffee.")}</h2>
           <p>
             {t(
-              "Cafeterías, profesionales, compradores y prensa: cuéntanos qué buscas. También puedes solicitar información sobre muestras y la evaluación técnica del qishr.",
-              "Cafetarias, profissionais, compradores e imprensa: diga-nos o que procura. Também pode pedir informações sobre amostras e avaliação técnica do qishr.",
-              "Coffee shops, professionals, buyers and press: tell us what you’re looking for. You can also request information on samples and qishr technical evaluation.",
+              "Cafeterías, profesionales, compradores y prensa: cuéntanos qué buscas. También puedes solicitar información sobre muestras y la preparación comercial de los lotes de cáscara de café y qishr.",
+              "Cafetarias, profissionais, compradores e imprensa: diga-nos o que procura. Também pode pedir informações sobre amostras e preparação comercial dos lotes de casca de café e qishr.",
+              "Coffee shops, professionals, buyers and press: tell us what you’re looking for. You can also request information on samples and commercial preparation of coffee cascara and qishr lots.",
             )}
           </p>
           <a className="text-link" href="mailto:balzac50coffee@gmail.com">

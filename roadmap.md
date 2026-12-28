@@ -1,4 +1,5 @@
 # Balzac50
+- [x] Corregir en ES/PT/EN las menciones sobre autorización de cáscara/qishr y comprobar todas las páginas.
 - [x] Crear las cinco páginas editoriales, navegación ES/PT/EN y logotipo.
 - [x] Guardar consultas con consentimiento y comprobar las notificaciones.
 - [x] Incluir el correo balzac50coffee@gmail.com y aclarar el destino de avisos.

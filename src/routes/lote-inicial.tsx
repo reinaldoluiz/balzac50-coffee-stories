@@ -2,12 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import botanical from "@/assets/coffee-botanical.asset.json";
 import { pageHead, useLanguage } from "@/lib/i18n";
+import { cascaraProductCopy } from "@/lib/regulatory-copy";
 import { LegalNote } from "@/components/site-layout";
 export const Route = createFileRoute("/lote-inicial")({
   head: () =>
     pageHead(
       "Lote inicial",
-      "Café Especial Robusta en grano o molido. Procesado natural sin aditivos. Cáscara de café y qishr en evaluación técnica para cata y B2B.",
+      "Café Especial Robusta en grano o molido. Procesado natural sin aditivos. Cáscara de café e infusión autorizadas en la UE (Reglamento (UE) 2022/47). Lote en preparación comercial y validación de etiquetado.",
     ),
   component: Lot,
 });
@@ -106,18 +107,12 @@ function Lot() {
           </p>
           <span className="status">
             {t(
-              "Consulta técnica / Próximamente",
-              "Consulta técnica / Em breve",
-              "Technical enquiry / Coming soon",
+              "Lote en preparación comercial",
+              "Lote em preparação comercial",
+              "Lot in commercial preparation",
             )}
           </span>
-          <p>
-            {t(
-              "En evaluación para cata y B2B. No se presenta como un producto autorizado para su comercialización en la UE.",
-              "Em avaliação para prova e B2B. Não é apresentado como produto autorizado para comercialização na UE.",
-              "Under evaluation for tasting and B2B. Not presented as a product authorised for sale in the EU.",
-            )}
-          </p>
+          <p>{t(...cascaraProductCopy)}</p>
           <Link
             to="/contacto"
             search={{ consulta: "Muestras de lote / Qishr" }}

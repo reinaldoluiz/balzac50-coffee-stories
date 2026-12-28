@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Hand, Sprout, Recycle } from "lucide-react";
 import landscape from "@/assets/coffee-landscape.asset.json";
 import botanical from "@/assets/coffee-botanical.asset.json";
+import { cascaraProductCopy } from "@/lib/regulatory-copy";
 import { useLanguage, pageHead } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -214,14 +215,14 @@ function Home() {
               <img
                 src={botanical.url}
                 alt={t(
-                  "Cáscara seca del fruto del café para evaluación botánica",
-                  "Casca seca do fruto do café para avaliação botânica",
-                  "Dried coffee fruit husks for botanical evaluation",
+                  "Cáscara seca del fruto del café",
+                  "Casca seca do fruto do café",
+                  "Dried coffee fruit husks",
                 )}
                 loading="lazy"
               />
               <span className="photo-tag">
-                {t("EN EXPLORACIÓN", "EM EXPLORAÇÃO", "IN EXPLORATION")}
+                {t("LOTE EN PREPARACIÓN", "LOTE EM PREPARAÇÃO", "LOT IN PREPARATION")}
               </span>
             </div>
             <div className="feature-content">
@@ -235,13 +236,7 @@ function Home() {
                   "Qishr and coffee cascara.",
                 )}
               </h3>
-              <p>
-                {t(
-                  "Otra expresión del mismo fruto. Una infusión tradicional de piel y pulpa seca, en evaluación para cata y B2B.",
-                  "Outra expressão do mesmo fruto. Uma infusão tradicional de pele e polpa seca, em avaliação para prova e B2B.",
-                  "Another expression of the same fruit. A traditional infusion of dried skin and pulp, under evaluation for tasting and B2B.",
-                )}
-              </p>
+              <p>{t(...cascaraProductCopy)}</p>
               <Link to="/lote-inicial" className="text-link">
                 {t("Conocer el qishr", "Conhecer o qishr", "Discover qishr")}
                 <ArrowRight size={17} />

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { cascaraLegalCopy } from "@/lib/regulatory-copy";
 import logo from "@/assets/balzac50-logo.asset.json";
 import { LanguageContext, useLanguage, type Language } from "@/lib/i18n";
 const paths = ["/", "/origen", "/lote-inicial", "/diario", "/contacto"] as const;
@@ -31,15 +32,7 @@ function Navigation({ close }: { close?: () => void }) {
 }
 export function LegalNote() {
   const { t } = useLanguage();
-  return (
-    <p className="legal-note">
-      {t(
-        "Documentación, certificaciones y encuadre normativo de lotes y derivados (incluida cáscara/qishr) en validación para la UE.",
-        "Documentação, certificações e enquadramento normativo de lotes e derivados (incluindo casca/qishr) em validação para a UE.",
-        "Documentation, certifications and regulatory framework for lots and derivatives (including cascara/qishr) under validation for the EU.",
-      )}
-    </p>
-  );
+  return <p className="legal-note">{t(...cascaraLegalCopy)}</p>;
 }
 function Layout({ children }: { children: ReactNode }) {
   const { language, setLanguage, t } = useLanguage();

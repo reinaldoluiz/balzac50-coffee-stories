@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cascaraLegalCopy } from "@/lib/regulatory-copy";
 import { pageHead, useLanguage } from "@/lib/i18n";
 import landscape from "@/assets/coffee-landscape.asset.json";
 import botanical from "@/assets/coffee-botanical.asset.json";
@@ -73,11 +74,7 @@ function Journal() {
         "Pele, polpa e tradição. O que entendemos por casca de café e qishr.",
         "Skin, pulp and tradition. What we mean by coffee cascara and qishr.",
       ),
-      body: t(
-        "El qishr es una infusión tradicional vinculada a la piel y la pulpa seca del café. El perfil herbal, frutal y especiado depende de la preparación. En Balzac50 su evaluación para cata y B2B está abierta; la documentación y el encuadre normativo para la UE siguen en validación.",
-        "O qishr é uma infusão tradicional ligada à pele e polpa seca do café. O perfil herbal, frutado e especiado depende da preparação. A avaliação para prova e B2B está aberta; a documentação e o enquadramento normativo da UE continuam em validação.",
-        "Qishr is a traditional infusion associated with dried coffee skin and pulp. Its herbal, fruity and spiced profile depends on preparation. Tasting and B2B evaluation remains open; EU documentation and regulatory validation are ongoing.",
-      ),
+      body: t(...cascaraLegalCopy),
     },
     {
       category: "Transparencia",
@@ -93,11 +90,7 @@ function Journal() {
         "Distinguir as práticas de cultivo das certificações faz parte da nossa responsabilidade.",
         "Distinguishing cultivation practices from certifications is part of our responsibility.",
       ),
-      body: t(
-        "Describimos el cultivo orgánico y biodinámico y la cosecha manual como prácticas del origen. No presentamos certificaciones como definitivas: documentación, certificaciones y encuadre normativo de lotes y derivados, incluida cáscara/qishr, están en validación para la UE.",
-        "Descrevemos o cultivo orgânico e biodinâmico e a colheita manual como práticas de origem. Não apresentamos certificações como definitivas: documentação, certificações e enquadramento normativo dos lotes e derivados estão em validação para a UE.",
-        "We describe organic and biodynamic cultivation and hand harvesting as origin practices. We do not present certifications as final: documentation, certifications and regulatory frameworks for lots and derivatives are under EU validation.",
-      ),
+      body: t(...cascaraLegalCopy),
     },
   ];
   return (
