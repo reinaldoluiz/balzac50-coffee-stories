@@ -1,5 +1,7 @@
 # Balzac50
-- [ ] Crear las cinco páginas editoriales, navegación ES/PT/EN y logotipo.
-- [ ] Guardar consultas con consentimiento y comprobar las notificaciones.
-- [ ] Incluir el correo balzac50coffee@gmail.com y aclarar el destino de avisos.
-- [ ] Comprobar páginas, formulario y presentación móvil.
+- [x] Crear las cinco páginas editoriales, navegación ES/PT/EN y logotipo.
+- [x] Guardar consultas con consentimiento y comprobar las notificaciones.
+- [x] Incluir el correo balzac50coffee@gmail.com y aclarar el destino de avisos.
+- [x] Comprobar páginas, formulario y presentación móvil.
+
+Pendiente del propietario: para dirigir avisos exactamente a balzac50coffee@gmail.com hace falta configurar un dominio de envío propio verificado. Los avisos actuales se envían al correo de acceso del propietario en Lovable.
