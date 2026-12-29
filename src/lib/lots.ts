@@ -54,6 +54,10 @@ export const keishrLot: Lot = {
 
 export const lots = [coffeeLot, keishrLot] as const;
 
+export function sampleLot(subject?: string, slug?: string) {
+  return subject === "muestra" ? lots.find((item) => item.slug === slug) : undefined;
+}
+
 export function sampleEnquiry(slug?: string) {
   const lot = lots.find((item) => item.slug === slug);
   return lot ? `Solicito una muestra B2B del lote: ${lot.title}.` : "";

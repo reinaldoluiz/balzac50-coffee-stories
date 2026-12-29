@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { lots, type Lot, type LotSpec } from "@/lib/lots";
-import { LegalNote } from "@/components/site-layout";
-import { cascaraProductCopy } from "@/lib/regulatory-copy";
+import { cascaraLegalCopy, cascaraProductCopy } from "@/lib/regulatory-copy";
 
 export function SpecTable({ rows }: { rows: readonly LotSpec[] }) {
   return (
@@ -18,7 +17,7 @@ export function SpecTable({ rows }: { rows: readonly LotSpec[] }) {
 }
 
 export function ComplianceNotice() {
-  return <aside className="compliance-notice" aria-label="Información normativa"><LegalNote /></aside>;
+  return <aside className="compliance-notice" aria-label="Información normativa"><p className="legal-note">{cascaraLegalCopy[0]}</p></aside>;
 }
 
 export function LotCards() {
