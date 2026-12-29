@@ -936,6 +936,8 @@ em {
 .lot-tab[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 .lot-detail .page-intro { max-width: 1000px; }
 .lot-detail .page-intro h1 { font-size: clamp(36px, 4.7vw, 60px); }
+.lot-detail-photo { margin-bottom: 40px; }
+.lot-detail-photo .feature-photo { height: clamp(240px, 32vw, 420px); }
 .lot-detail .section-heading h2 { font-size: 30px; }
 .spec-table { margin: 0; border-top: 1px solid var(--border); }
 .spec-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 30px; border-bottom: 1px solid var(--border); padding: 19px 20px; line-height: 1.8; }

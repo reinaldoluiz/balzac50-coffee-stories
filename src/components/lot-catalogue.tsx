@@ -2,6 +2,21 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { lots, type Lot, type LotSpec } from "@/lib/lots";
 import { cascaraLegalCopy, cascaraProductCopy } from "@/lib/regulatory-copy";
+import botanical from "@/assets/coffee-botanical.asset.json";
+
+function LotPhoto({ lot, priority = false }: { lot: Lot; priority?: boolean }) {
+  return (
+    <div className={`feature-photo ${lot.slug === "keishr" ? "cascara-photo" : "bean-photo"}`}>
+      <img
+        src={botanical.url}
+        alt={lot.slug === "keishr" ? "Imagen ilustrativa de cáscara seca del fruto del café" : "Imagen ilustrativa de granos de café en un cuenco de cerámica"}
+        width={1536}
+        height={864}
+        {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+      />
+    </div>
+  );
+}
 
 export function SpecTable({ rows }: { rows: readonly LotSpec[] }) {
   return (
@@ -25,6 +40,7 @@ export function LotCards() {
     <div className="feature-grid lot-cards" lang="es">
       {lots.map((lot, index) => (
         <article className="feature-card editorial-lot-card" key={lot.slug}>
+          <LotPhoto lot={lot} />
           <div className="lot-card-top"><span className="eyebrow">{lot.category}</span><span className="lot-number">0{index + 1}</span></div>
           <div className="feature-content">
             <span className="status">Cosecha {lot.harvest} · Muestra B2B</span>
@@ -51,6 +67,7 @@ export function LotDetail({ lot }: { lot: Lot }) {
         <h1>{lot.title}</h1>
         <p>{lot.subtitle}</p>
       </div>
+      <div className="lot-detail-photo"><LotPhoto lot={lot} priority /></div>
       <section aria-labelledby="technical-heading">
         <div className="section-heading"><h2 id="technical-heading">Ficha técnica</h2><span className="status">Muestra B2B</span></div>
         <SpecTable rows={lot.specs} />
