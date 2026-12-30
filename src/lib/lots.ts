@@ -1,3 +1,6 @@
+import { translateFrench } from "./french";
+import type { Language } from "./i18n";
+
 export type LotSpec = readonly [label: string, value: string];
 export type Lot = {
   slug: string;
@@ -58,7 +61,8 @@ export function sampleLot(subject?: string, slug?: string) {
   return subject === "muestra" ? lots.find((item) => item.slug === slug) : undefined;
 }
 
-export function sampleEnquiry(slug?: string) {
+export function sampleEnquiry(slug?: string, language: Language = "es") {
   const lot = lots.find((item) => item.slug === slug);
+  if (lot && language === "fr") return `Je souhaite recevoir un échantillon B2B du lot : ${translateFrench(lot.title)}.`;
   return lot ? `Solicito una muestra B2B del lote: ${lot.title}.` : "";
 }

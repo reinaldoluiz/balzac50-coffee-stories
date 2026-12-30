@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { pageHead, useLanguage } from "@/lib/i18n";
 import { sampleLot, sampleEnquiry } from "@/lib/lots";
@@ -29,9 +29,18 @@ export const Route = createFileRoute("/contacto")({
   component: Contact,
 });
 function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const search = Route.useSearch();
   const requestedLot = sampleLot(search.asunto, search.lote);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const sampleMessage = sampleEnquiry(requestedLot?.slug, language);
+  const previousSampleMessage = useRef(sampleMessage);
+  useEffect(() => {
+    if (messageRef.current?.value === previousSampleMessage.current) {
+      messageRef.current.value = sampleMessage;
+    }
+    previousSampleMessage.current = sampleMessage;
+  }, [sampleMessage]);
   const initial = requestedLot ? "Muestras de lote / Qishr" : contactCategories.find((c) => c === search.consulta) ?? "Cafetería / B2B";
   const [category, setCategory] = useState<string>(initial);
   useEffect(() => { setCategory(initial); }, [initial]);
@@ -143,7 +152,7 @@ function Contact() {
           </div>
         ) : (
           <form key={requestedLot?.slug ?? "general"} className="contact-form" onSubmit={handleSubmit}>
-            {requestedLot && <p className="form-alert">{t("Solicitud de muestra B2B", "Pedido de amostra B2B", "B2B sample request")}: {requestedLot.title}</p>}
+            {requestedLot && <p className="form-alert">{t("Solicitud de muestra B2B", "Pedido de amostra B2B", "B2B sample request")}: {t(requestedLot.title)}</p>}
             <div className="form-row">
               <label className="field">
                 {t("Nombre *", "Nome *", "Name *")}
@@ -180,7 +189,7 @@ function Contact() {
             </div>
             <label className="field">
               {t("Mensaje *", "Mensagem *", "Message *")}
-              <textarea name="message" required minLength={10} maxLength={3000} defaultValue={sampleEnquiry(requestedLot?.slug)} />
+              <textarea ref={messageRef} name="message" required minLength={10} maxLength={3000} defaultValue={sampleMessage} />
             </label>
             <div hidden aria-hidden="true">
               <label>

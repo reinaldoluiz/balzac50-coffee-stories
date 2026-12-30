@@ -15,4 +15,9 @@ describe("Lot-specific B2B sample requests", () => {
     expect(sampleLot("other", "keishr")).toBeUndefined();
     expect(sampleEnquiry("unknown")).toBe("");
   });
+  it("keeps French sample requests associated with the correct lot", () => {
+    expect(sampleEnquiry("cafe-verde-robusta", "fr")).toContain("Café vert Robusta (Coffea canephora)");
+    expect(sampleEnquiry("keishr", "fr")).toContain("Infusion botanique — Keishr");
+    expect(sampleEnquiry("unknown", "fr")).toBe("");
+  });
 });

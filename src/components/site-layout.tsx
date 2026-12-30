@@ -1,9 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cascaraLegalCopy } from "@/lib/regulatory-copy";
 import logo from "@/assets/balzac50-logo.asset.json";
 import { LanguageContext, useLanguage, type Language } from "@/lib/i18n";
+import { frenchPageMeta } from "@/lib/page-translations";
 const paths = ["/", "/origen", "/lotes", "/diario", "/contacto"] as const;
 function Navigation({ close }: { close?: () => void }) {
   const { t } = useLanguage();
@@ -36,6 +37,30 @@ export function LegalNote() {
 }
 function Layout({ children }: { children: ReactNode }) {
   const { language, setLanguage, t } = useLanguage();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const navigationStatus = useRouterState({ select: (state) => state.status });
+  useEffect(() => {
+    if (language !== "fr" || navigationStatus !== "idle") return;
+    const metadata = frenchPageMeta[pathname.replace(/\/$/, "") || "/"];
+    if (!metadata) return;
+    const originalTitle = document.title;
+    document.title = `${metadata.title} — Balzac50`;
+    const originals: [Element, string][] = [];
+    for (const [selector, content] of [
+      ['meta[name="description"]', metadata.description],
+      ['meta[property="og:title"]', `${metadata.title} — Balzac50`],
+      ['meta[property="og:description"]', metadata.description],
+    ] as const) {
+      for (const element of document.querySelectorAll(selector)) {
+        originals.push([element, element.getAttribute("content") ?? ""]);
+        element.setAttribute("content", content);
+      }
+    }
+    return () => {
+      document.title = originalTitle;
+      for (const [element, content] of originals) element.setAttribute("content", content);
+    };
+  }, [language, pathname, navigationStatus]);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -47,7 +72,7 @@ function Layout({ children }: { children: ReactNode }) {
         {t("Saltar al contenido", "Ir para o conteúdo", "Skip to content")}
       </a>
       <header className="site-header wrap">
-        <Link to="/" aria-label="Balzac50 — Inicio" className="logo-link">
+        <Link to="/" aria-label={t("Balzac50 — Inicio")} className="logo-link">
           <img src={logo.url} alt="Balzac50" />
         </Link>
         <nav
@@ -57,8 +82,8 @@ function Layout({ children }: { children: ReactNode }) {
           <Navigation />
         </nav>
         <div className="header-right">
-          <div className="languages" aria-label="Idioma">
-            {(["es", "pt", "en"] as const).map((lang) => (
+          <div className="languages" aria-label={t("Idioma")}>
+            {(["es", "pt", "en", "fr"] as const).map((lang) => (
               <button key={lang} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>
                 {lang.toUpperCase()}
               </button>
@@ -66,7 +91,7 @@ function Layout({ children }: { children: ReactNode }) {
           </div>
           <button
             className="menu-toggle"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? t("Cerrar menú") : t("Abrir menú")}
             onClick={() => setOpen(!open)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}

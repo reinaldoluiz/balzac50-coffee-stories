@@ -1,5 +1,5 @@
 # Balzac50
-- [ ] Añadir francés a todo el sitio y comprobar páginas, fichas, formulario y navegación móvil.
+- [x] Añadir francés a todo el sitio y comprobar páginas, fichas, formulario y navegación móvil.
 - [x] Separar los lotes en catálogo y fichas técnicas, conectar solicitudes y comprobar navegación y móvil.
 - [x] Corregir en ES/PT/EN las menciones sobre autorización de cáscara/qishr y comprobar todas las páginas.
 - [x] Crear las cinco páginas editoriales, navegación ES/PT/EN y logotipo.
