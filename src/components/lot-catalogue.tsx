@@ -66,7 +66,7 @@ export function LotDetail({ lot }: { lot: Lot }) {
     <div className="wrap page-body lot-detail" lang={language}>
       <nav className="lot-navigation" aria-label={t("Navegación de lotes")}>
         <Link to="/lotes" className="text-link">{t("Todos los lotes")}</Link>
-        <div>{lots.map((item) => <Link key={item.slug} to={item.path} activeProps={{ "aria-current": "page" }} className="lot-tab">{item.slug === "keishr" ? "Keishr" : t("Café verde Robusta")}</Link>)}</div>
+        <div>{lots.map((item) => <Link key={item.slug} to={item.path} activeProps={{ "aria-current": "page" }} className="lot-tab">{item.slug === "keishr" ? "Keishr" : t("Café")}</Link>)}</div>
       </nav>
       <div className="page-intro">
         <div className="eyebrow">{t(lot.category)} · {t("COSECHA")} {lot.harvest}</div>

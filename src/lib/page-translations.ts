@@ -10,11 +10,11 @@ export const frenchPageMeta: Record<string, { title: string; description: string
   },
   "/lotes": {
     title: "Lots",
-    description: "Deux lots Balzac50 : café vert Robusta, récolte 2025, et infusion botanique Keishr, récolte 2026. Fiches techniques et échantillons B2B.",
+    description: "Deux lots Balzac50 : café, récolte 2025, et infusion botanique Keishr, récolte 2026. Fiches techniques et échantillons B2B.",
   },
   "/lotes/cafe-verde-robusta": {
-    title: "Café vert Robusta (Coffea canephora)",
-    description: "Échantillon technique d’origine agricole pour les torréfacteurs et acheteurs B2B, avec traçabilité documentaire en cours de validation pour l’UE.",
+    title: "Café",
+    description: "Échantillon technique d’origine agricole pour les professionnels et acheteurs B2B, avec traçabilité documentaire en cours de validation pour l’UE.",
   },
   "/lotes/keishr": {
     title: "Infusion botanique — Keishr",
