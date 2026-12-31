@@ -109,8 +109,8 @@ function Contact() {
               "Coffee shops, professionals, buyers and press: tell us what you’re looking for. You can also request information on samples and commercial preparation of coffee cascara and qishr lots.",
             )}
           </p>
-          <a className="text-link" href="mailto:balzac50coffee@gmail.com">
-            balzac50coffee@gmail.com
+          <a className="text-link" href="mailto:contact@balzac.com">
+            contact@balzac.com
             <ArrowUpRight size={17} />
           </a>
           <div className="privacy-panel" id="privacidad">

@@ -20,4 +20,14 @@ describe("Lot-specific B2B sample requests", () => {
     expect(sampleEnquiry("keishr", "fr")).toContain("Infusion botanique — Keishr");
     expect(sampleEnquiry("unknown", "fr")).toBe("");
   });
+  it("keeps Portuguese sample requests associated with the correct lot", () => {
+    expect(sampleEnquiry("cafe-verde-robusta", "pt")).toBe("Solicito uma amostra B2B do lote: Café.");
+    expect(sampleEnquiry("keishr", "pt")).toBe("Solicito uma amostra B2B do lote: Infusão botânica — Keishr.");
+    expect(sampleEnquiry("unknown", "pt")).toBe("");
+  });
+  it("keeps English sample requests associated with the correct lot", () => {
+    expect(sampleEnquiry("cafe-verde-robusta", "en")).toBe("I would like to request a B2B sample of the lot: Coffee.");
+    expect(sampleEnquiry("keishr", "en")).toBe("I would like to request a B2B sample of the lot: Botanical infusion — Keishr.");
+    expect(sampleEnquiry("unknown", "en")).toBe("");
+  });
 });

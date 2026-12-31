@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { translateFrench } from "./french";
+import { translatePortuguese, translateEnglish } from "./translations";
 export type Language = "es" | "pt" | "en" | "fr";
 export const LanguageContext = createContext<{
   language: Language;
@@ -10,7 +11,7 @@ export function useLanguage() {
   return {
     language,
     setLanguage,
-    t: (es: string, pt = es, en = es, fr = translateFrench(es)) =>
+    t: (es: string, pt = translatePortuguese(es), en = translateEnglish(es), fr = translateFrench(es)) =>
       language === "fr" ? fr : language === "pt" ? pt : language === "en" ? en : es,
   };
 }
