@@ -146,6 +146,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           },
         }),
       },
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-K5LS9G47",
+      },
+      {
+        children: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `,
+      },
     ],
   }),
 
