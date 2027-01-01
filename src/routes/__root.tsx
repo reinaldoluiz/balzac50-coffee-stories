@@ -87,27 +87,39 @@ function ErrorContent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Balzac50" },
+      { name: "robots", content: "index, follow" },
+      {
+        title: "Balzac50 | Café de Especialidad Ecológico Recién Tostado en España",
+      },
       {
         name: "description",
-        content: "Café de especialidad y botánica del café. Origen vivo, de la tierra a la taza.",
+        content:
+          "Inspirados en Balzac, tostamos café de especialidad y ecológico recién tostado en España. En grano o molido para tu cafetera. Envío rápido.",
       },
       { name: "author", content: "Balzac50" },
-      { property: "og:title", content: "Balzac50" },
+      { property: "og:site_name", content: "Balzac50" },
+      { property: "og:locale", content: "es_ES" },
+      {
+        property: "og:title",
+        content: "Balzac50 | Café de Especialidad Ecológico Recién Tostado",
+      },
       {
         property: "og:description",
-        content: "Café de especialidad y botánica del café. Origen vivo, de la tierra a la taza.",
+        content:
+          "Café de especialidad y botánica del café con enfoque ecológico. Origen vivo, de la tierra a la taza, con envío en España.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://balzac50.com/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "canonical",
+        href: "https://balzac50.com/",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -118,7 +130,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "OnlineStore",
+          name: "Balzac50",
+          url: "https://balzac50.com",
+          description: "Café de especialidad y ecológico recién tostado en España.",
+          currenciesAccepted: "EUR",
+          areaServed: {
+            "@type": "Country",
+            name: "Spain",
+          },
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
