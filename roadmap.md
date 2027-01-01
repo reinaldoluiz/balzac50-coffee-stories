@@ -1,4 +1,5 @@
 # Balzac50
+- [x] Incorporar à análise SEO a confirmação do proprietário de certificação orgânica do café válida na UE.
 - [x] Corrigir o email público para contact@balzac50.com.
 - [x] Analisar SEO e oportunidades para café orgânico no mercado espanhol.
 - [x] Actualizar el correo y completar portugués e inglés en catálogo, fichas, solicitudes y navegación.
