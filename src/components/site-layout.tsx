@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cascaraLegalCopy } from "@/lib/regulatory-copy";
 import logo from "@/assets/balzac50-logo.asset.json";
 import { LanguageContext, useLanguage, type Language } from "@/lib/i18n";
-import { frenchPageMeta } from "@/lib/page-translations";
+import { frenchPageMeta, portuguesePageMeta, englishPageMeta } from "@/lib/page-translations";
 const paths = ["/", "/origen", "/lotes", "/diario", "/contacto"] as const;
 function Navigation({ close }: { close?: () => void }) {
   const { t } = useLanguage();
@@ -40,8 +40,9 @@ function Layout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navigationStatus = useRouterState({ select: (state) => state.status });
   useEffect(() => {
-    if (language !== "fr" || navigationStatus !== "idle") return;
-    const metadata = frenchPageMeta[pathname.replace(/\/$/, "") || "/"];
+    if (language === "es" || navigationStatus !== "idle") return;
+    const translations = language === "pt" ? portuguesePageMeta : language === "en" ? englishPageMeta : frenchPageMeta;
+    const metadata = translations[pathname.replace(/\/$/, "") || "/"];
     if (!metadata) return;
     const originalTitle = document.title;
     document.title = `${metadata.title} — Balzac50`;
