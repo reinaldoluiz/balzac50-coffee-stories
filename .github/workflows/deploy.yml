@@ -1,4 +1,7 @@
-name: Deploy Vite site to Pages
+0:
+  name: Install dependencies
+  run: npm install --legacy-peer-deps
+
 
 on:
   push:
